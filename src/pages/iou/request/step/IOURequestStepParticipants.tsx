@@ -446,8 +446,12 @@ function IOURequestStepParticipants({
             }
             return initialTransaction?.comment?.customUnit?.quantity === 0;
         }
+        // For scan requests with amount = 0, allow P2P options since SmartScan hasn't processed the receipt yet
+        if (iouRequestType === CONST.IOU.REQUEST_TYPE.SCAN && initialTransaction?.amount === 0) {
+            return false;
+        }
         return initialTransaction?.amount !== undefined && initialTransaction?.amount !== null && initialTransaction?.amount <= 0;
-    }, [initialTransaction]);
+    }, [initialTransaction, iouRequestType]);
 
     return (
         <StepScreenWrapper
